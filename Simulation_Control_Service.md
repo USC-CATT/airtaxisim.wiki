@@ -8,32 +8,32 @@ The `sim_control` folder contains the simulation control service, a core contain
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                  Simulation Control Module                       │
+│                  Simulation Control Module                      │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
+│                                                                 │
 │   ┌──────────────────────────────────────────────────────────┐  │
-│   │                  Host Scripts Interface                   │  │
+│   │                  Host Scripts Interface                  │  │
 │   │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐   │  │
 │   │  │   Start/    │  │   Status    │  │    Results      │   │  │
 │   │  │    Stop     │  │   Reports   │  │  Aggregation    │   │  │
 │   │  └─────────────┘  └─────────────┘  └─────────────────┘   │  │
 │   └──────────────────────────────────────────────────────────┘  │
-│                              │                                   │
+│                              │                                  │
 │   ┌──────────────────────────────────────────────────────────┐  │
-│   │                Mission Monitoring                         │  │
+│   │                Mission Monitoring                        │  │
 │   │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐   │  │
 │   │  │   Target    │  │  Collision  │  │    Metrics      │   │  │
 │   │  │  Reached    │  │  Detection  │  │   Collection    │   │  │
 │   │  └─────────────┘  └─────────────┘  └─────────────────┘   │  │
 │   └──────────────────────────────────────────────────────────┘  │
-│                              │                                   │
+│                              │                                  │
 │   ┌──────────────────────────────────────────────────────────┐  │
-│   │                 Recording System                          │  │
+│   │                 Recording System                         │  │
 │   │  ┌─────────────────────────────────────────────────────┐ │  │
-│   │  │               ROS Bag Recording                      │ │  │
+│   │  │               ROS Bag Recording                     │ │  │
 │   │  └─────────────────────────────────────────────────────┘ │  │
 │   └──────────────────────────────────────────────────────────┘  │
-│                                                                  │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -75,32 +75,32 @@ Coordinates with host scripts through defined protocols:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│               Host Script ←→ Sim Control Communication           │
+│               Host Script ←→ Sim Control Communication          │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│   Host Script                          Sim Control Container     │
-│       │                                         │                │
-│       │  START_SIMULATION                       │                │
-│       ├────────────────────────────────────────►│                │
-│       │                                         │                │
-│       │  SIMULATION_STARTED                     │                │
-│       │◄────────────────────────────────────────┤                │
-│       │                                         │                │
-│       │  STATUS_REQUEST                         │                │
-│       ├────────────────────────────────────────►│                │
-│       │                                         │                │
-│       │  STATUS_RESPONSE (metrics)              │                │
-│       │◄────────────────────────────────────────┤                │
-│       │                                         │                │
-│       │  SIMULATION_COMPLETE                    │                │
-│       │◄────────────────────────────────────────┤                │
-│       │                                         │                │
-│       │  GET_RESULTS                            │                │
-│       ├────────────────────────────────────────►│                │
-│       │                                         │                │
-│       │  RESULTS_DATA                           │                │
-│       │◄────────────────────────────────────────┤                │
-│       │                                         │                │
+│                                                                 │
+│   Host Script                          Sim Control Container    │
+│       │                                         │               │
+│       │  START_SIMULATION                       │               │
+│       ├────────────────────────────────────────►│               │
+│       │                                         │               │
+│       │  SIMULATION_STARTED                     │               │
+│       │◄────────────────────────────────────────┤               │
+│       │                                         │               │
+│       │  STATUS_REQUEST                         │               │
+│       ├────────────────────────────────────────►│               │
+│       │                                         │               │
+│       │  STATUS_RESPONSE (metrics)              │               │
+│       │◄────────────────────────────────────────┤               │
+│       │                                         │               │
+│       │  SIMULATION_COMPLETE                    │               │
+│       │◄────────────────────────────────────────┤               │
+│       │                                         │               │
+│       │  GET_RESULTS                            │               │
+│       ├────────────────────────────────────────►│               │
+│       │                                         │               │
+│       │  RESULTS_DATA                           │               │
+│       │◄────────────────────────────────────────┤               │
+│       │                                         │               │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -136,43 +136,43 @@ Coordinates with host scripts through defined protocols:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                Simulation Control Workflow                       │
+│                Simulation Control Workflow                      │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│  1. Initialization                                               │
-│     └──► Load configuration                                      │
-│     └──► Initialize ROS node                                     │
+│                                                                 │
+│  1. Initialization                                              │
+│     └──► Load configuration                                     │
+│     └──► Initialize ROS node                                    │
 │     └──► Set up subscribers for all monitored topics            │
 │     └──► Establish host communication channel                   │
-│                                                                  │
-│  2. Pre-Simulation Checks                                        │
+│                                                                 │
+│  2. Pre-Simulation Checks                                       │
 │     └──► Verify all required services are running               │
 │     └──► Validate configuration parameters                      │
 │     └──► Initialize recording if enabled                        │
-│                                                                  │
-│  3. Simulation Execution                                         │
+│                                                                 │
+│  3. Simulation Execution                                        │
 │     └──► Signal simulation start to all components              │
 │     └──► Begin continuous monitoring                            │
 │     └──► Record data to rosbag                                  │
-│                                                                  │
-│  4. Monitoring Loop                                              │
+│                                                                 │
+│  4. Monitoring Loop                                             │
 │     └──► Check target reached condition                         │
 │     └──► Check collision condition                              │
 │     └──► Collect performance metrics                            │
 │     └──► Report status to host                                  │
-│                                                                  │
-│  5. Termination Conditions                                       │
+│                                                                 │
+│  5. Termination Conditions                                      │
 │     └──► Target reached (success)                               │
 │     └──► Collision detected (failure)                           │
 │     └──► Timeout exceeded (failure)                             │
 │     └──► Manual stop (user interrupt)                           │
-│                                                                  │
-│  6. Post-Processing                                              │
+│                                                                 │
+│  6. Post-Processing                                             │
 │     └──► Stop recording                                         │
 │     └──► Aggregate final metrics                                │
 │     └──► Send results to host                                   │
 │     └──► Cleanup resources                                      │
-│                                                                  │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -292,32 +292,32 @@ class SimulationMetrics:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                  Target Reached Detection                        │
+│                  Target Reached Detection                       │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│  Vehicle Pose ────────────────────────────────────┐              │
-│       │                                           │              │
-│       ▼                                           │              │
-│  ┌─────────────────┐                              │              │
-│  │ Distance Check  │                              │              │
-│  │ d < threshold?  │                              │              │
-│  └────────┬────────┘                              │              │
-│           │                                       │              │
-│      YES  │  NO ──────────────────────────────────┘              │
-│           │                                       (continue)     │
-│           ▼                                                      │
-│  ┌─────────────────┐                                             │
-│  │ Velocity Check  │  (for landing missions)                     │
-│  │ v < threshold?  │                                             │
-│  └────────┬────────┘                                             │
-│           │                                                      │
-│      YES  │                                                      │
-│           ▼                                                      │
-│  ┌─────────────────┐                                             │
-│  │ Mission Success │                                             │
-│  │ Stop Simulation │                                             │
-│  └─────────────────┘                                             │
-│                                                                  │
+│                                                                 │
+│  Vehicle Pose ────────────────────────────────────┐             │
+│       │                                           │             │
+│       ▼                                           │             │
+│  ┌─────────────────┐                              │             │
+│  │ Distance Check  │                              │             │
+│  │ d < threshold?  │                              │             │
+│  └────────┬────────┘                              │             │
+│           │                                       │             │
+│      YES  │  NO ──────────────────────────────────┘             │
+│           │                                      (continue)     │
+│           ▼                                                     │
+│  ┌─────────────────┐                                            │
+│  │ Velocity Check  │  (for landing missions)                    │
+│  │ v < threshold?  │                                            │
+│  └────────┬────────┘                                            │
+│           │                                                     │
+│      YES  │                                                     │
+│           ▼                                                     │
+│  ┌─────────────────┐                                            │
+│  │ Mission Success │                                            │
+│  │ Stop Simulation │                                            │
+│  └─────────────────┘                                            │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
