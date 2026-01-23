@@ -89,34 +89,8 @@ Switching between vehicle models is straightforward through configuration:
 | `include: ego_vehicle/jaxguam.yml` | NASA GUAM (full-scale) |
 | `include: ego_vehicle/minihawk.yml` | MiniHawk-VTOL (small-scale) |
 
-### 3. Physics Simulation Loop
 
-The vehicle model operates in a synchronized loop with CARLA:
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                    Vehicle Simulation Loop                      │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│   1. Receive Reference    ← Path Planner generates waypoints    │
-│      Trajectory                                                 │
-│                                                                 │
-│   2. Compute Vehicle      ← High-fidelity physics engine        │
-│      Dynamics               calculates forces/moments           │
-│                                                                 │
-│   3. Execute Low-Level    ← PID or L1 Adaptive Control          │
-│      Control                (runs at ~400 Hz)                   │
-│                                                                 │
-│   4. Update Vehicle       ← Transform to CARLA coordinate       │
-│      Pose                   frame                               │
-│                                                                 │
-│   5. Synchronize with     ← Pose updates at same/higher         │
-│      CARLA                  frequency than CARLA                │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
-```
-
-### 4. CARLA Integration
+### 3. CARLA Integration
 
 The ego vehicle in CARLA is defined as an object **without physics or gravity simulation**, allowing the external vehicle model to precisely control behavior:
 
