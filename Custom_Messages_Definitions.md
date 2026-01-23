@@ -8,18 +8,18 @@ The `msg` folder contains custom ROS message definitions used for communication 
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                 ROS Message Communication                        │
+│                 ROS Message Communication                       │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
+│                                                                 │
 │  ┌─────────────┐     Custom Messages      ┌─────────────────┐   │
 │  │   Sender    │ ─────────────────────►   │    Receiver     │   │
 │  │   Node      │     /topic_name          │      Node       │   │
 │  └─────────────┘                          └─────────────────┘   │
-│                                                                  │
-│  Message Types:                                                  │
+│                                                                 │
+│  Message Types:                                                 │
 │  • Standard ROS messages (geometry_msgs, sensor_msgs, etc.)     │
 │  • Custom AirTaxiSim messages (defined in msg/)                 │
-│                                                                  │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
