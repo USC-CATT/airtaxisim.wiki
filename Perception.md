@@ -8,16 +8,16 @@ The `perception` folder contains the perception pipeline components responsible 
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    Perception Module                             │
+│                    Perception Module                            │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│   Sensor Inputs                                                  │
+│                                                                 │
+│   Sensor Inputs                                                 │
 │   ┌─────────────────────┐     ┌─────────────────────────────┐   │
 │   │   RGB Camera        │     │        LiDAR                │   │
 │   │   Images            │     │     Point Clouds            │   │
 │   └──────────┬──────────┘     └─────────────┬───────────────┘   │
-│              │                              │                    │
-│              ▼                              ▼                    │
+│              │                              │                   │
+│              ▼                              ▼                   │
 │   ┌──────────────────────┐     ┌────────────────────────────┐   │
 │   │  Image Processing    │     │   Point Cloud Processing   │   │
 │   │  ┌──────────────┐    │     │  ┌────────────────────┐    │   │
@@ -29,22 +29,22 @@ The `perception` folder contains the perception pipeline components responsible 
 │   │  │  Detection   │    │     │  │     Merger         │    │   │
 │   │  └──────────────┘    │     │  └────────────────────┘    │   │
 │   └──────────┬───────────┘     └────────────┬───────────────┘   │
-│              │                              │                    │
-│              └──────────────┬───────────────┘                    │
-│                             ▼                                    │
-│              ┌────────────────────────────────┐                  │
-│              │        Sensor Fusion           │                  │
-│              │   (Occupancy Grid Generation)  │                  │
-│              └────────────────────────────────┘                  │
-│                             │                                    │
-│                             ▼                                    │
-│              ┌────────────────────────────────┐                  │
-│              │      Perception Outputs        │                  │
-│              │  • Detected Objects            │                  │
-│              │  • Occupancy Grid              │                  │
-│              │  • Landing Pad Location        │                  │
-│              └────────────────────────────────┘                  │
-│                                                                  │
+│              │                              │                   │
+│              └──────────────┬───────────────┘                   │
+│                             ▼                                   │
+│              ┌────────────────────────────────┐                 │
+│              │        Sensor Fusion           │                 │
+│              │   (Occupancy Grid Generation)  │                 │
+│              └────────────────────────────────┘                 │
+│                             │                                   │
+│                             ▼                                   │
+│              ┌────────────────────────────────┐                 │
+│              │      Perception Outputs        │                 │
+│              │  • Detected Objects            │                 │
+│              │  • Occupancy Grid              │                 │
+│              │  • Landing Pad Location        │                 │
+│              └────────────────────────────────┘                 │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -73,17 +73,17 @@ yolov5:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                 YOLOv5 Detection Pipeline                        │
+│                 YOLOv5 Detection Pipeline                       │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
+│                                                                 │
 │  RGB Image ──► Preprocessing ──► YOLO Inference ──► NMS         │
-│                    │                   │              │          │
-│                    ▼                   ▼              ▼          │
-│              Resize/Normalize    Feature Maps   Filtered Boxes   │
-│                                                       │          │
-│                                                       ▼          │
-│                                              Detected Objects    │
-│                                                                  │
+│                    │                   │              │         │
+│                    ▼                   ▼              ▼         │
+│              Resize/Normalize    Feature Maps   Filtered Boxes  │
+│                                                       │         │
+│                                                       ▼         │
+│                                              Detected Objects   │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -183,36 +183,36 @@ octomap:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                   Perception Workflow                            │
+│                   Perception Workflow                           │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│  1. Sensor Data Acquisition                                      │
+│                                                                 │
+│  1. Sensor Data Acquisition                                     │
 │     └──► Subscribe to camera and LiDAR topics                   │
 │     └──► Synchronize multi-sensor data                          │
-│                                                                  │
-│  2. Image Processing Branch                                      │
+│                                                                 │
+│  2. Image Processing Branch                                     │
 │     └──► Preprocess images (resize, normalize)                  │
 │     └──► Run YOLOv5 inference                                   │
 │     └──► Filter and post-process detections                     │
-│                                                                  │
-│  3. Point Cloud Processing Branch                                │
+│                                                                 │
+│  3. Point Cloud Processing Branch                               │
 │     └──► Merge multi-LiDAR point clouds                         │
 │     └──► Remove ground points                                   │
 │     └──► Apply depth clustering                                 │
 │     └──► Generate 3D bounding boxes                             │
-│                                                                  │
-│  4. Sensor Fusion                                                │
+│                                                                 │
+│  4. Sensor Fusion                                               │
 │     └──► Associate camera and LiDAR detections                  │
 │     └──► Generate unified object list                           │
-│                                                                  │
-│  5. Octomap Update                                               │
+│                                                                 │
+│  5. Octomap Update                                              │
 │     └──► Integrate point cloud into octomap                     │
 │     └──► Publish occupancy grid                                 │
-│                                                                  │
-│  6. Output Generation                                            │
+│                                                                 │
+│  6. Output Generation                                           │
 │     └──► Publish detected objects                               │
 │     └──► Publish occupancy grid to planner                      │
-│                                                                  │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -382,21 +382,21 @@ For safety-critical applications, AirTaxiSim supports a Perception Simplex archi
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                  Perception Simplex                              │
+│                  Perception Simplex                             │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
+│                                                                 │
 │   ┌─────────────────────┐     ┌─────────────────────────────┐   │
 │   │  Advanced Detector  │     │   Verified Detector         │   │
 │   │  (e.g., YOLOv5)     │     │   (Depth Clustering)        │   │
 │   └──────────┬──────────┘     └─────────────┬───────────────┘   │
-│              │                              │                    │
-│              └──────────────┬───────────────┘                    │
-│                             ▼                                    │
-│              ┌────────────────────────────────┐                  │
-│              │        Decision Module         │                  │
-│              │   (Select based on safety)     │                  │
-│              └────────────────────────────────┘                  │
-│                                                                  │
+│              │                              │                   │
+│              └──────────────┬───────────────┘                   │
+│                             ▼                                   │
+│              ┌────────────────────────────────┐                 │
+│              │        Decision Module         │                 │
+│              │   (Select based on safety)     │                 │
+│              └────────────────────────────────┘                 │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
