@@ -8,28 +8,28 @@ The `configs` folder contains YAML configuration files that define simulation sc
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                   Configuration Hierarchy                        │
+│                   Configuration Hierarchy                       │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
+│                                                                 │
 │   ┌──────────────────────────────────────────────────────────┐  │
-│   │              Main Configuration File                      │  │
+│   │              Main Configuration File                     │  │
 │   │        (e.g., single-static-jaxguam.yml)                 │  │
 │   └─────────────────────┬────────────────────────────────────┘  │
-│                         │                                        │
-│                         │ include                                │
-│                         ▼                                        │
+│                         │                                       │
+│                         │ include                               │
+│                         ▼                                       │
 │   ┌──────────────────────────────────────────────────────────┐  │
-│   │           Vehicle Configuration                           │  │
+│   │           Vehicle Configuration                          │  │
 │   │         (e.g., ego_vehicle/jaxguam.yml)                  │  │
 │   └─────────────────────┬────────────────────────────────────┘  │
-│                         │                                        │
-│                         │ include                                │
-│                         ▼                                        │
+│                         │                                       │
+│                         │ include                               │
+│                         ▼                                       │
 │   ┌──────────────────────────────────────────────────────────┐  │
-│   │         Component-Specific Configs                        │  │
+│   │         Component-Specific Configs                       │  │
 │   │    (sensors, controllers, planners, etc.)                │  │
 │   └──────────────────────────────────────────────────────────┘  │
-│                                                                  │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
