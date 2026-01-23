@@ -8,30 +8,30 @@ The `path_planner` folder contains path planning algorithms and implementations 
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    Path Planning Module                          │
+│                    Path Planning Module                         │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│   Inputs                                                         │
+│                                                                 │
+│   Inputs                                                        │
 │   ┌─────────────┐  ┌─────────────┐  ┌─────────────────────────┐ │
 │   │   Current   │  │   Global    │  │     Occupancy Grid      │ │
 │   │    Pose     │  │   Target    │  │   (from Perception)     │ │
 │   └──────┬──────┘  └──────┬──────┘  └───────────┬─────────────┘ │
-│          │                │                      │               │
-│          └────────────────┼──────────────────────┘               │
-│                           ▼                                      │
+│          │                │                     │               │
+│          └────────────────┼─────────────────────┘               │
+│                           ▼                                     │
 │   ┌──────────────────────────────────────────────────────────┐  │
-│   │                  Planning Algorithm                       │  │
+│   │                  Planning Algorithm                      │  │
 │   │  ┌─────────┐  ┌─────────────┐  ┌─────────────────────┐   │  │
 │   │  │ Simple  │  │    A*       │  │       RRT           │   │  │
 │   │  │ Planner │  │  Planner    │  │     Planner         │   │  │
 │   │  └─────────┘  └─────────────┘  └─────────────────────┘   │  │
 │   └──────────────────────────────────────────────────────────┘  │
-│                           │                                      │
-│                           ▼                                      │
+│                           │                                     │
+│                           ▼                                     │
 │   ┌──────────────────────────────────────────────────────────┐  │
-│   │                  Output: Waypoints                        │  │
+│   │                  Output: Waypoints                       │  │
 │   └──────────────────────────────────────────────────────────┘  │
-│                                                                  │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -71,25 +71,25 @@ planner:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                     A* Algorithm Flow                            │
+│                     A* Algorithm Flow                           │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
+│                                                                 │
 │  1. Discretize space into 3D grid                               │
 │     └──► Convert occupancy grid to graph                        │
-│                                                                  │
+│                                                                 │
 │  2. Initialize open and closed sets                             │
 │     └──► Add start node to open set                             │
-│                                                                  │
+│                                                                 │
 │  3. Main loop:                                                  │
-│     └──► Select node with lowest f(n) = g(n) + h(n)            │
+│     └──► Select node with lowest f(n) = g(n) + h(n)             │
 │     └──► If goal reached, reconstruct path                      │
 │     └──► Expand neighbors, update costs                         │
 │     └──► Repeat until goal found or open set empty              │
-│                                                                  │
+│                                                                 │
 │  4. Smooth path                                                 │
 │     └──► Remove unnecessary waypoints                           │
 │     └──► Apply path smoothing                                   │
-│                                                                  │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -111,25 +111,25 @@ planner:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                     RRT Algorithm Flow                           │
+│                     RRT Algorithm Flow                          │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
+│                                                                 │
 │  1. Initialize tree with start node                             │
-│                                                                  │
+│                                                                 │
 │  2. Sample random point (with goal bias)                        │
-│                                                                  │
+│                                                                 │
 │  3. Find nearest node in tree                                   │
-│                                                                  │
+│                                                                 │
 │  4. Extend towards sample                                       │
 │     └──► Check for collisions                                   │
 │     └──► Add new node if collision-free                         │
-│                                                                  │
+│                                                                 │
 │  5. Check if goal reachable from new node                       │
-│                                                                  │
+│                                                                 │
 │  6. Repeat until goal reached or max iterations                 │
-│                                                                  │
+│                                                                 │
 │  7. Extract path from tree                                      │
-│                                                                  │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -158,30 +158,30 @@ The planner supports dynamic replanning when obstacles are detected:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                  Dynamic Replanning                              │
+│                  Dynamic Replanning                             │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│  Current Path                    Updated Occupancy               │
-│       │                               │                          │
-│       └───────────────┬───────────────┘                          │
-│                       ▼                                          │
-│              ┌────────────────┐                                  │
-│              │ Collision Check │                                  │
-│              └────────┬───────┘                                  │
-│                       │                                          │
-│         ┌─────────────┴─────────────┐                            │
-│         │                           │                            │
-│    No Collision              Collision Detected                  │
-│         │                           │                            │
-│         ▼                           ▼                            │
-│    Continue on              Trigger Replanning                   │
-│    Current Path                     │                            │
-│                                     ▼                            │
-│                              Generate New Path                   │
-│                                     │                            │
-│                                     ▼                            │
-│                              Publish New Waypoints               │
-│                                                                  │
+│                                                                 │
+│  Current Path                    Updated Occupancy              │
+│       │                               │                         │
+│       └───────────────┬───────────────┘                         │
+│                       ▼                                         │
+│              ┌────────────────┐                                 │
+│              │ Collision Check │                                │
+│              └────────┬───────┘                                 │
+│                       │                                         │
+│         ┌─────────────┴─────────────┐                           │
+│         │                           │                           │
+│    No Collision              Collision Detected                 │
+│         │                           │                           │
+│         ▼                           ▼                           │
+│    Continue on              Trigger Replanning                  │
+│    Current Path                     │                           │
+│                                     ▼                           │
+│                              Generate New Path                  │
+│                                     │                           │
+│                                     ▼                           │
+│                              Publish New Waypoints              │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -229,29 +229,29 @@ For 3D path planning, the planner integrates with octomap:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                 Octomap-based Planning                           │
+│                 Octomap-based Planning                          │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│   LiDAR Point Cloud                                              │
-│         │                                                        │
-│         ▼                                                        │
-│   ┌───────────────┐                                              │
-│   │  Point Cloud  │                                              │
+│                                                                 │
+│   LiDAR Point Cloud                                             │
+│         │                                                       │
+│         ▼                                                       │
+│   ┌───────────────┐                                             │
+│   │  Point Cloud  │                                             │
 │   │    Merger     │  ◄── Multiple LiDAR sources                 │
-│   └───────┬───────┘                                              │
-│           │                                                      │
-│           ▼                                                      │
-│   ┌───────────────┐                                              │
-│   │    Octomap    │                                              │
+│   └───────┬───────┘                                             │
+│           │                                                     │
+│           ▼                                                     │
+│   ┌───────────────┐                                             │
+│   │    Octomap    │                                             │
 │   │   Generator   │  ◄── 3D occupancy grid                      │
-│   └───────┬───────┘                                              │
-│           │                                                      │
-│           ▼                                                      │
-│   ┌───────────────┐                                              │
-│   │  RRT/A*       │                                              │
+│   └───────┬───────┘                                             │
+│           │                                                     │
+│           ▼                                                     │
+│   ┌───────────────┐                                             │
+│   │  RRT/A*       │                                             │
 │   │   Planner     │  ◄── Collision-free path                    │
-│   └───────────────┘                                              │
-│                                                                  │
+│   └───────────────┘                                             │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
