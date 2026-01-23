@@ -78,7 +78,7 @@ AirTaxiSim uses Docker containers to encapsulate all components (except host scr
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                             │
 │  ┌─────────────────────────────────────────────────────────────────────────┐│
-│  │                           docker-compose.yml                            │
+│  │                           docker-compose.yml                            ││
 │  └─────────────────────────────────────────────────────────────────────────┘│
 │                                      │                                      │
 │  ┌───────────────────────────────────┼───────────────────────────────────┐  │
@@ -246,58 +246,58 @@ AirTaxiSim uses ROS Noetic as the middleware for inter-component communication:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                          Complete ROS Topic Flow                             │
+│                          Complete ROS Topic Flow                            │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
-│  ENVIRONMENT                                                                 │
-│  ───────────                                                                 │
-│  Publishers:                                                                 │
+│                                                                             │
+│  ENVIRONMENT                                                                │
+│  ───────────                                                                │
+│  Publishers:                                                                │
 │  • /camera/image_raw      → sensor_msgs/Image                               │
 │  • /camera/depth          → sensor_msgs/Image                               │
 │  • /lidar/points          → sensor_msgs/PointCloud2                         │
 │  • /collision             → std_msgs/Bool                                   │
-│  Subscribers:                                                                │
+│  Subscribers:                                                               │
 │  • /vehicle/pose          ← geometry_msgs/PoseStamped                       │
-│                                                                              │
-│  PERCEPTION                                                                  │
-│  ──────────                                                                  │
-│  Subscribers:                                                                │
+│                                                                             │
+│  PERCEPTION                                                                 │
+│  ──────────                                                                 │
+│  Subscribers:                                                               │
 │  • /camera/image_raw      → Image processing                                │
 │  • /lidar/points          → Point cloud processing                          │
-│  Publishers:                                                                 │
+│  Publishers:                                                                │
 │  • /perception/objects    → DetectedObjectArray                             │
 │  • /perception/occupancy  → OccupancyGrid3D                                 │
 │  • /perception/landing_pad→ geometry_msgs/PoseStamped                       │
-│                                                                              │
-│  GROUND STATION                                                              │
-│  ──────────────                                                              │
-│  Publishers:                                                                 │
+│                                                                             │
+│  GROUND STATION                                                             │
+│  ──────────────                                                             │
+│  Publishers:                                                                │
 │  • /target/pose           → geometry_msgs/PoseStamped                       │
-│  Subscribers:                                                                │
+│  Subscribers:                                                               │
 │  • /vehicle/pose          → Mission monitoring                              │
 │  • /mission/status        → Status updates                                  │
-│                                                                              │
-│  VEHICLE & PLANNING                                                          │
+│                                                                             │
+│  VEHICLE & PLANNING                                                         │
 │  ─────────────────                                                          │
-│  Subscribers:                                                                │
+│  Subscribers:                                                               │
 │  • /target/pose           → Global target                                   │
 │  • /perception/objects    → Obstacle information                            │
 │  • /perception/occupancy  → 3D occupancy map                                │
-│  Publishers:                                                                 │
+│  Publishers:                                                                │
 │  • /vehicle/pose          → Current vehicle pose                            │
 │  • /vehicle/state         → Vehicle operational state                       │
 │  • /target/waypoint       → Current waypoint                                │
 │  • /planner/path          → Planned path                                    │
-│                                                                              │
-│  SIMULATION CONTROL                                                          │
-│  ──────────────────                                                          │
-│  Subscribers:                                                                │
+│                                                                             │
+│  SIMULATION CONTROL                                                         │
+│  ──────────────────                                                         │
+│  Subscribers:                                                               │
 │  • /* (all topics)        → Recording                                       │
 │  • /vehicle/pose          → Mission monitoring                              │
 │  • /collision             → Collision detection                             │
-│  Publishers:                                                                 │
+│  Publishers:                                                                │
 │  • /simulation/status     → Simulation state                                │
-│                                                                              │
+│                                                                             │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -320,18 +320,18 @@ msg/
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                      Complete Simulation Workflow                            │
+│                      Complete Simulation Workflow                           │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
+│                                                                             │
 │  ┌─────────────────────────────────────────────────────────────────────┐    │
-│  │ 1. INITIALIZATION                                                    │    │
+│  │ 1. INITIALIZATION                                                   │    │
 │  │    • Parse configuration (configs/*.yml)                            │    │
 │  │    • Start Docker containers (docker-compose up)                    │    │
 │  │    • Initialize ROS nodes                                           │    │
 │  │    • Load vehicle model (GUAM or MiniHawk)                          │    │
 │  └─────────────────────────────────────────────────────────────────────┘    │
-│                                      │                                       │
-│                                      ▼                                       │
+│                                      │                                      │
+│                                      ▼                                      │
 │  ┌─────────────────────────────────────────────────────────────────────┐    │
 │  │ 2. ENVIRONMENT SETUP                                                │    │
 │  │    • Load CARLA map                                                 │    │
@@ -340,69 +340,69 @@ msg/
 │  │    • Configure weather and traffic                                  │    │
 │  │    • Attach and configure sensors                                   │    │
 │  └─────────────────────────────────────────────────────────────────────┘    │
-│                                      │                                       │
-│                                      ▼                                       │
+│                                      │                                      │
+│                                      ▼                                      │
 │  ┌─────────────────────────────────────────────────────────────────────┐    │
 │  │ 3. MISSION START                                                    │    │
 │  │    • Ground station publishes global target (/target/pose)          │    │
 │  │    • Simulation control begins monitoring                           │    │
 │  │    • Recording starts (if enabled)                                  │    │
 │  └─────────────────────────────────────────────────────────────────────┘    │
-│                                      │                                       │
-│                                      ▼                                       │
+│                                      │                                      │
+│                                      ▼                                      │
 │  ┌─────────────────────────────────────────────────────────────────────┐    │
 │  │ 4. MAIN SIMULATION LOOP                                             │    │
 │  │    ┌──────────────────────────────────────────────────────────────┐ │    │
-│  │    │ a. Sensor Data Generation                                     │ │    │
+│  │    │ a. Sensor Data Generation                                    │ │    │
 │  │    │    CARLA generates camera/LiDAR data                         │ │    │
 │  │    │    Publishes to /camera/*, /lidar/*                          │ │    │
 │  │    └──────────────────────────────────────────────────────────────┘ │    │
-│  │                                   │                                  │    │
+│  │                                   │                                 │    │
 │  │    ┌──────────────────────────────────────────────────────────────┐ │    │
-│  │    │ b. Perception Processing                                      │ │    │
+│  │    │ b. Perception Processing                                     │ │    │
 │  │    │    • YOLOv5 object detection                                 │ │    │
 │  │    │    • Depth clustering                                        │ │    │
 │  │    │    • Octomap generation                                      │ │    │
 │  │    │    Publishes to /perception/*                                │ │    │
 │  │    └──────────────────────────────────────────────────────────────┘ │    │
-│  │                                   │                                  │    │
+│  │                                   │                                 │    │
 │  │    ┌──────────────────────────────────────────────────────────────┐ │    │
-│  │    │ c. Path Planning                                              │ │    │
+│  │    │ c. Path Planning                                             │ │    │
 │  │    │    • Receive occupancy grid                                  │ │    │
 │  │    │    • Run A*/RRT planning                                     │ │    │
 │  │    │    • Generate waypoints                                      │ │    │
 │  │    │    Publishes to /target/waypoint, /planner/path              │ │    │
 │  │    └──────────────────────────────────────────────────────────────┘ │    │
-│  │                                   │                                  │    │
+│  │                                   │                                 │    │
 │  │    ┌──────────────────────────────────────────────────────────────┐ │    │
-│  │    │ d. Vehicle Control                                            │ │    │
+│  │    │ d. Vehicle Control                                           │ │    │
 │  │    │    • Receive waypoints                                       │ │    │
 │  │    │    • Run physics simulation                                  │ │    │
 │  │    │    • Execute low-level control (400 Hz)                      │ │    │
 │  │    │    • Compute new pose                                        │ │    │
 │  │    │    Publishes to /vehicle/pose                                │ │    │
 │  │    └──────────────────────────────────────────────────────────────┘ │    │
-│  │                                   │                                  │    │
+│  │                                   │                                 │    │
 │  │    ┌──────────────────────────────────────────────────────────────┐ │    │
-│  │    │ e. Environment Update                                         │ │    │
+│  │    │ e. Environment Update                                        │ │    │
 │  │    │    • Receive new pose                                        │ │    │
 │  │    │    • Update vehicle position in CARLA (teleport)             │ │    │
 │  │    │    • Render new frame                                        │ │    │
 │  │    │    → Loop back to (a)                                        │ │    │
 │  │    └──────────────────────────────────────────────────────────────┘ │    │
 │  └─────────────────────────────────────────────────────────────────────┘    │
-│                                      │                                       │
+│                                      │                                      │
 │                       ┌──────────────┴──────────────┐                       │
 │                       │                             │                       │
 │                       ▼                             ▼                       │
-│  ┌─────────────────────────────┐    ┌─────────────────────────────────┐    │
-│  │ 5a. SUCCESS                  │    │ 5b. FAILURE                      │    │
-│  │     Target reached           │    │     Collision detected           │    │
-│  │     Velocity < threshold     │    │     Timeout exceeded             │    │
-│  └─────────────────────────────┘    └─────────────────────────────────┘    │
+│  ┌─────────────────────────────┐    ┌─────────────────────────────────┐     │
+│  │ 5a. SUCCESS                 │    │ 5b. FAILURE                     │     │
+│  │     Target reached          │    │     Collision detected          │     │
+│  │     Velocity < threshold    │    │     Timeout exceeded            │     │
+│  └─────────────────────────────┘    └─────────────────────────────────┘     │
 │                       │                             │                       │
 │                       └──────────────┬──────────────┘                       │
-│                                      ▼                                       │
+│                                      ▼                                      │
 │  ┌─────────────────────────────────────────────────────────────────────┐    │
 │  │ 6. POST-PROCESSING                                                  │    │
 │  │    • Stop recording                                                 │    │
@@ -410,7 +410,7 @@ msg/
 │  │    • Generate results report                                        │    │
 │  │    • Shutdown containers                                            │    │
 │  └─────────────────────────────────────────────────────────────────────┘    │
-│                                                                              │
+│                                                                             │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
