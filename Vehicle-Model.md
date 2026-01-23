@@ -10,25 +10,25 @@ The vehicle model is a core component of AirTaxiSim's modular architecture. It o
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                      AirTaxiSim Architecture                     │
+│                      AirTaxiSim Architecture                    │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
+│                                                                 │
 │   ┌──────────────┐    ┌──────────────┐    ┌──────────────────┐  │
 │   │  Environment │    │  Perception  │    │   Ground Station │  │
 │   │   (CARLA)    │    │              │    │                  │  │
 │   └──────┬───────┘    └──────┬───────┘    └────────┬─────────┘  │
-│          │                   │                      │            │
-│          │         ROS Topics/Messages              │            │
-│          │                   │                      │            │
-│   ┌──────▼───────────────────▼──────────────────────▼─────────┐ │
-│   │                Vehicle & Planning Module                   │ │
+│          │                   │                     │            │
+│          │         ROS Topics/Messages             │            │
+│          │                   │                     │            │
+│   ┌──────▼───────────────────▼─────────────────────▼──────────┐ │
+│   │                Vehicle & Planning Module                  │ │
 │   │  ┌─────────────┐  ┌─────────────┐  ┌──────────────────┐   │ │
 │   │  │   Planner   │  │  Controller │  │  Vehicle Physics │   │ │
 │   │  │  (A*/RRT)   │  │    (PID/L1) │  │     (GUAM/       │   │ │
 │   │  │             │  │             │  │     MiniHawk)    │   │ │
 │   │  └─────────────┘  └─────────────┘  └──────────────────┘   │ │
 │   └───────────────────────────────────────────────────────────┘ │
-│                                                                  │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -106,24 +106,24 @@ The vehicle model operates in a synchronized loop with CARLA:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    Vehicle Simulation Loop                       │
+│                    Vehicle Simulation Loop                      │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
+│                                                                 │
 │   1. Receive Reference    ← Path Planner generates waypoints    │
-│      Trajectory                                                  │
-│                                                                  │
+│      Trajectory                                                 │
+│                                                                 │
 │   2. Compute Vehicle      ← High-fidelity physics engine        │
 │      Dynamics               calculates forces/moments           │
-│                                                                  │
+│                                                                 │
 │   3. Execute Low-Level    ← PID or L1 Adaptive Control          │
 │      Control                (runs at ~400 Hz)                   │
-│                                                                  │
+│                                                                 │
 │   4. Update Vehicle       ← Transform to CARLA coordinate       │
 │      Pose                   frame                               │
-│                                                                  │
+│                                                                 │
 │   5. Synchronize with     ← Pose updates at same/higher         │
 │      CARLA                  frequency than CARLA                │
-│                                                                  │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -172,32 +172,32 @@ planner_topic: /target/waypoint    # Local waypoints from planner
 ```
 Ground Station                 Perception                    Environment
      │                             │                              │
-     │ Global Target               │ Detected Objects            │ Sensor Data
-     │                             │ Occupancy Grid              │
+     │ Global Target               │ Detected Objects             │ Sensor Data
+     │                             │ Occupancy Grid               │
      ▼                             ▼                              │
 ┌─────────────────────────────────────────────────────────────────┘
 │                                                                  
 │  ┌──────────────────────────────────────────────────────────┐   
-│  │                   Path Planner                            │   
-│  │  • A* / RRT algorithm                                     │   
-│  │  • Dynamic replanning on obstacle detection               │   
-│  │  • Collision-free trajectory generation                   │   
+│  │                   Path Planner                           │   
+│  │  • A* / RRT algorithm                                    │   
+│  │  • Dynamic replanning on obstacle detection              │   
+│  │  • Collision-free trajectory generation                  │   
 │  └─────────────────────┬────────────────────────────────────┘   
 │                        │                                         
 │                        ▼ Waypoints                              
 │  ┌──────────────────────────────────────────────────────────┐   
-│  │                  Vehicle Model                            │   
-│  │  • High-fidelity physics simulation                       │   
-│  │  • Aerodynamics, propulsion, control                      │   
-│  │  • Coordinate transformation                              │   
+│  │                  Vehicle Model                           │   
+│  │  • High-fidelity physics simulation                      │   
+│  │  • Aerodynamics, propulsion, control                     │   
+│  │  • Coordinate transformation                             │   
 │  └─────────────────────┬────────────────────────────────────┘   
 │                        │                                         
 │                        ▼ Pose Commands                          
 │  ┌──────────────────────────────────────────────────────────┐   
-│  │                    CARLA                                  │   
-│  │  • Environment rendering                                  │   
-│  │  • Sensor simulation                                      │   
-│  │  • Traffic generation                                     │   
+│  │                    CARLA                                 │   
+│  │  • Environment rendering                                 │   
+│  │  • Sensor simulation                                     │   
+│  │  • Traffic generation                                    │   
 │  └──────────────────────────────────────────────────────────┘   
 ```
 
