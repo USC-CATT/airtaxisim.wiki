@@ -50,8 +50,6 @@ The GUAM model is a **life-scale hybrid fixed-wing VTOL** (Vertical Take-Off and
 **Source Reference:** [JAX-GUAM Repository](https://github.com/oswinso/jax_guam)
 
 
-**Source Reference:** [MiniHawk-VTOL Repository](https://github.com/StephenCarlson/MiniHawk-VTOL)
-
 ## Vehicle Model Workflow
 
 ### 1. Initialization Phase
