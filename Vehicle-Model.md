@@ -114,7 +114,7 @@ Low-level control is embedded within vehicle models due to:
 | Controller Type | Description |
 |-----------------|-------------|
 | **PID Control** | Proportional-Integral-Derivative controller for basic stability |
-| **L1 Adaptive Control** | Advanced adaptive controller for robust performance |
+
 
 ## Path Planning Integration
 
