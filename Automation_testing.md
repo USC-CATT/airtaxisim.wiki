@@ -2,37 +2,37 @@
 
 ## Overview
 
-The `tests` folder contains test suites for validating AirTaxiSim components. The testing framework supports unit tests, integration tests, and simulation-based validation to ensure correct functionality of the autonomous air taxi system.
+The `tests` folder contains test suites for validating AirTaxiSim components. The testing framework supports unit tests, integration tests, and simulation-based validation to ensure the correct functionality of the autonomous air taxi system.
 
 ## Test Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                      Test Architecture                           │
+│                      Test Architecture                          │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
+│                                                                 │
 │   ┌──────────────────────────────────────────────────────────┐  │
-│   │                    Unit Tests                             │  │
+│   │                    Unit Tests                            │  │
 │   │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐   │  │
 │   │  │  Vehicle    │  │  Planning   │  │   Perception    │   │  │
 │   │  │   Tests     │  │   Tests     │  │     Tests       │   │  │
 │   │  └─────────────┘  └─────────────┘  └─────────────────┘   │  │
 │   └──────────────────────────────────────────────────────────┘  │
-│                                                                  │
+│                                                                 │
 │   ┌──────────────────────────────────────────────────────────┐  │
-│   │                 Integration Tests                         │  │
+│   │                 Integration Tests                        │  │
 │   │  ┌─────────────────────────────────────────────────────┐ │  │
-│   │  │  Component Communication • ROS Topic Validation      │ │  │
+│   │  │  Component Communication • ROS Topic Validation     │ │  │
 │   │  └─────────────────────────────────────────────────────┘ │  │
 │   └──────────────────────────────────────────────────────────┘  │
-│                                                                  │
+│                                                                 │
 │   ┌──────────────────────────────────────────────────────────┐  │
-│   │               Simulation Tests (End-to-End)               │  │
+│   │               Simulation Tests (End-to-End)              │  │
 │   │  ┌─────────────────────────────────────────────────────┐ │  │
-│   │  │  Full Pipeline Validation • Scenario Testing         │ │  │
+│   │  │  Full Pipeline Validation • Scenario Testing        │ │  │
 │   │  └─────────────────────────────────────────────────────┘ │  │
 │   └──────────────────────────────────────────────────────────┘  │
-│                                                                  │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
