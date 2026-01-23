@@ -49,15 +49,6 @@ The GUAM model is a **life-scale hybrid fixed-wing VTOL** (Vertical Take-Off and
 
 **Source Reference:** [JAX-GUAM Repository](https://github.com/oswinso/jax_guam)
 
-### 2. MiniHawk-VTOL
-
-MiniHawk is a **small tiltrotor aerial vehicle** with VTOL capabilities that utilizes Gazebo simulation.
-
-**Key Characteristics:**
-- Small-scale vehicle suitable for sim-to-real validation
-- Can be 3D printed and assembled for physical testing
-- Provides accessible pathway for autonomous control research
-- Uses Gazebo physics simulation
 
 **Source Reference:** [MiniHawk-VTOL Repository](https://github.com/StephenCarlson/MiniHawk-VTOL)
 
