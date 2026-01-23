@@ -8,33 +8,33 @@ The `env_sim` folder contains the environment simulation components built on a c
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                 Environment Simulation Module                    │
+│                 Environment Simulation Module                   │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
+│                                                                 │
 │   ┌──────────────────────────────────────────────────────────┐  │
-│   │                    CARLA Simulator                        │  │
+│   │                    CARLA Simulator                       │  │
 │   │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐   │  │
 │   │  │   Physics   │  │  Rendering  │  │    Traffic      │   │  │
 │   │  │   Engine    │  │   Engine    │  │   Manager       │   │  │
 │   │  └─────────────┘  └─────────────┘  └─────────────────┘   │  │
 │   └──────────────────────────────────────────────────────────┘  │
-│                              │                                   │
+│                              │                                  │
 │   ┌──────────────────────────────────────────────────────────┐  │
-│   │              AirTaxiSim Extensions                        │  │
+│   │              AirTaxiSim Extensions                       │  │
 │   │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐   │  │
 │   │  │  Vertipads  │  │  Air Taxi   │  │   Aerial        │   │  │
 │   │  │   Assets    │  │   Models    │  │   Traffic       │   │  │
 │   │  └─────────────┘  └─────────────┘  └─────────────────┘   │  │
 │   └──────────────────────────────────────────────────────────┘  │
-│                              │                                   │
+│                              │                                  │
 │   ┌──────────────────────────────────────────────────────────┐  │
-│   │                 Sensor Simulation                         │  │
+│   │                 Sensor Simulation                        │  │
 │   │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐   │  │
 │   │  │   Camera    │  │    LiDAR    │  │    Other        │   │  │
 │   │  │   Sensors   │  │   Sensors   │  │   Sensors       │   │  │
 │   │  └─────────────┘  └─────────────┘  └─────────────────┘   │  │
 │   └──────────────────────────────────────────────────────────┘  │
-│                                                                  │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -65,33 +65,33 @@ Custom additions to CARLA for air taxi simulation:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                Environment Service Workflow                      │
+│                Environment Service Workflow                     │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│  1. Initialize CARLA Server                                      │
-│     └──► Load specified map                                      │
-│     └──► Configure rendering settings                            │
-│                                                                  │
-│  2. Spawn Entities                                               │
-│     └──► Ego vehicle at specified position                       │
-│     └──► Adversarial aerial vehicles                             │
-│     └──► Ground traffic vehicles                                 │
-│                                                                  │
-│  3. Configure Sensors                                            │
-│     └──► Attach cameras to ego vehicle                           │
-│     └──► Attach LiDAR sensors                                    │
-│     └──► Configure sensor parameters                             │
-│                                                                  │
-│  4. Set Environmental Conditions                                 │
-│     └──► Weather settings                                        │
-│     └──► Lighting conditions                                     │
-│                                                                  │
-│  5. Simulation Loop                                              │
-│     └──► Receive vehicle pose from physics engine                │
-│     └──► Update ego vehicle position (teleport)                  │
-│     └──► Generate sensor data                                    │
-│     └──► Publish to ROS topics                                   │
-│                                                                  │
+│                                                                 │
+│  1. Initialize CARLA Server                                     │
+│     └──► Load specified map                                     │
+│     └──► Configure rendering settings                           │
+│                                                                 │
+│  2. Spawn Entities                                              │
+│     └──► Ego vehicle at specified position                      │
+│     └──► Adversarial aerial vehicles                            │
+│     └──► Ground traffic vehicles                                │
+│                                                                 │
+│  3. Configure Sensors                                           │
+│     └──► Attach cameras to ego vehicle                          │
+│     └──► Attach LiDAR sensors                                   │
+│     └──► Configure sensor parameters                            │
+│                                                                 │
+│  4. Set Environmental Conditions                                │
+│     └──► Weather settings                                       │
+│     └──► Lighting conditions                                    │
+│                                                                 │
+│  5. Simulation Loop                                             │
+│     └──► Receive vehicle pose from physics engine               │
+│     └──► Update ego vehicle position (teleport)                 │
+│     └──► Generate sensor data                                   │
+│     └──► Publish to ROS topics                                  │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -162,8 +162,8 @@ External Vehicle Model                    CARLA
        │  coordinate frame                  │
        │                                    │
        │                              ┌─────┴─────┐
-       │                              │  Teleport  │
-       │                              │  Vehicle   │
+       │                              │  Teleport │
+       │                              │  Vehicle  │
        │                              └─────┬─────┘
        │                                    │
        │                              ┌─────┴─────┐
