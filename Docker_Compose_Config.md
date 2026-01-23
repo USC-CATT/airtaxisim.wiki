@@ -8,29 +8,29 @@ The `docker` folder contains Docker configurations, Dockerfiles, and compose fil
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    Host Machine                                  │
+│                    Host Machine                                 │
 │  ┌───────────────────────────────────────────────────────────┐  │
-│  │                    Host Scripts                            │  │
-│  │  • Container management       • Configuration parsing      │  │
-│  │  • Service orchestration      • Results aggregation        │  │
+│  │                    Host Scripts                           │  │
+│  │  • Container management       • Configuration parsing     │  │
+│  │  • Service orchestration      • Results aggregation       │  │
 │  └───────────────────────────────────────────────────────────┘  │
-│                              │                                   │
-│                    Docker Compose                                │
-│                              │                                   │
+│                              │                                  │
+│                    Docker Compose                               │
+│                              │                                  │
 │  ┌───────────────────────────────────────────────────────────┐  │
-│  │                Docker Network (ROS)                        │  │
-│  │                                                            │  │
+│  │                Docker Network (ROS)                       │  │
+│  │                                                           │  │
 │  │  ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────────────┐  │  │
-│  │  │ CARLA   │ │Perception│ │ Vehicle │ │  Ground Station │  │  │
-│  │  │Container│ │Container │ │Container│ │    Container    │  │  │
+│  │  │ CARLA   │ │Perception│ │ Vehicle │ │  Ground Station│  │  │
+│  │  │Container│ │Container │ │Container│ │    Container   │  │  │
 │  │  └────┬────┘ └────┬────┘ └────┬────┘ └───────┬─────────┘  │  │
-│  │       │           │           │               │            │  │
-│  │       └───────────┴───────────┴───────────────┘            │  │
-│  │                    ROS Topics                              │  │
-│  │                                                            │  │
-│  │  ┌──────────────────────────────────────────────────────┐  │  │
-│  │  │              Simulation Control Container             │  │  │
-│  │  └──────────────────────────────────────────────────────┘  │  │
+│  │       │           │           │               │           │  │
+│  │       └───────────┴───────────┴───────────────┘           │  │
+│  │                    ROS Topics                             │  │
+│  │                                                           │  │
+│  │  ┌──────────────────────────────────────────────────────┐ │  │
+│  │  │              Simulation Control Container            │ │  │
+│  │  └──────────────────────────────────────────────────────┘ │  │
 │  └───────────────────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -169,21 +169,21 @@ Services communicate using ROS topics over a Docker bridge network:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    ROS Topic Communication                       │
+│                    ROS Topic Communication                      │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│  Environment ──────► /camera/image_raw ──────► Perception        │
-│                      /lidar/points                               │
-│                                                                  │
-│  Perception ────────► /detected_objects ─────► Vehicle Planning  │
-│                       /occupancy_grid                            │
-│                                                                  │
-│  Ground Station ────► /target/pose ──────────► Vehicle Planning  │
-│                                                                  │
-│  Vehicle Planning ──► /vehicle/pose ─────────► Environment       │
-│                                                                  │
-│  Sim Control ◄──────► All Topics ────────────► Recording         │
-│                                                                  │
+│                                                                 │
+│  Environment ──────► /camera/image_raw ──────► Perception       │
+│                      /lidar/points                              │
+│                                                                 │
+│  Perception ────────► /detected_objects ─────► Vehicle Planning │
+│                       /occupancy_grid                           │
+│                                                                 │
+│  Ground Station ────► /target/pose ──────────► Vehicle Planning │
+│                                                                 │
+│  Vehicle Planning ──► /vehicle/pose ─────────► Environment      │
+│                                                                 │
+│  Sim Control ◄──────► All Topics ────────────► Recording        │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -216,29 +216,29 @@ volumes:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    Container Lifecycle                           │
+│                    Container Lifecycle                          │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│  1. Host Script Parses Configuration                             │
-│     └──► Determines required services                            │
-│                                                                  │
-│  2. Container Setup                                              │
-│     └──► Mount file systems                                      │
-│     └──► One-time builds (ROS packages)                          │
-│                                                                  │
-│  3. Service Start                                                │
-│     └──► docker-compose up                                       │
-│     └──► Health checks                                           │
-│                                                                  │
-│  4. Simulation Run                                               │
-│     └──► ROS communication                                       │
-│     └──► Data logging                                            │
-│                                                                  │
-│  5. Shutdown                                                     │
-│     └──► Graceful termination                                    │
-│     └──► Results aggregation                                     │
-│     └──► Container cleanup                                       │
-│                                                                  │
+│                                                                 │
+│  1. Host Script Parses Configuration                            │
+│     └──► Determines required services                           │
+│                                                                 │
+│  2. Container Setup                                             │
+│     └──► Mount file systems                                     │
+│     └──► One-time builds (ROS packages)                         │
+│                                                                 │
+│  3. Service Start                                               │
+│     └──► docker-compose up                                      │
+│     └──► Health checks                                          │
+│                                                                 │
+│  4. Simulation Run                                              │
+│     └──► ROS communication                                      │
+│     └──► Data logging                                           │
+│                                                                 │
+│  5. Shutdown                                                    │
+│     └──► Graceful termination                                   │
+│     └──► Results aggregation                                    │
+│     └──► Container cleanup                                      │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
