@@ -377,8 +377,8 @@ msg/
 │  │    ┌──────────────────────────────────────────────────────────────┐ │    │
 │  │    │ d. Vehicle Control                                           │ │    │
 │  │    │    • Receive waypoints                                       │ │    │
-│  │    │    • Run physics simulation                                  │ │    │
 │  │    │    • Execute low-level control (400 Hz)                      │ │    │
+│  │    │    • Run physics simulation                                  │ │    │
 │  │    │    • Compute new pose                                        │ │    │
 │  │    │    Publishes to /vehicle/pose                                │ │    │
 │  │    └──────────────────────────────────────────────────────────────┘ │    │
