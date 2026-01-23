@@ -8,24 +8,24 @@ The `ground_station` folder contains the ground station service implementation. 
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    Ground Station Module                         │
+│                    Ground Station Module                        │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
+│                                                                 │
 │   ┌──────────────────────────────────────────────────────────┐  │
-│   │               Mission Control Interface                   │  │
+│   │               Mission Control Interface                  │  │
 │   │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐   │  │
 │   │  │   Target    │  │   Flight    │  │    Mission      │   │  │
 │   │  │  Selection  │  │  Clearance  │  │   Monitoring    │   │  │
 │   │  └─────────────┘  └─────────────┘  └─────────────────┘   │  │
 │   └──────────────────────────────────────────────────────────┘  │
-│                              │                                   │
+│                              │                                  │
 │   ┌──────────────────────────────────────────────────────────┐  │
-│   │             Communication Interface                       │  │
+│   │             Communication Interface                      │  │
 │   │  ┌─────────────────────────────────────────────────────┐ │  │
-│   │  │               ROS Publishers/Subscribers              │ │  │
+│   │  │               ROS Publishers/Subscribers            │ │  │
 │   │  └─────────────────────────────────────────────────────┘ │  │
 │   └──────────────────────────────────────────────────────────┘  │
-│                                                                  │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -88,33 +88,33 @@ Tracks mission progress and status:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                  Ground Station Workflow                         │
+│                  Ground Station Workflow                        │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│  1. Initialization                                               │
-│     └──► Load configuration from YAML                            │
-│     └──► Initialize ROS node                                     │
-│     └──► Set up publishers/subscribers                           │
-│                                                                  │
-│  2. Target Configuration                                         │
-│     └──► Read target from configuration                          │
-│     └──► Verify target validity                                  │
-│     └──► Assign landing pad (if applicable)                      │
-│                                                                  │
-│  3. Mission Start                                                │
-│     └──► Publish global target to /target/pose                   │
-│     └──► Begin mission monitoring                                │
-│                                                                  │
-│  4. Continuous Monitoring                                        │
-│     └──► Track vehicle position                                  │
-│     └──► Update ETA calculations                                 │
-│     └──► Monitor for anomalies                                   │
-│                                                                  │
-│  5. Mission Completion                                           │
-│     └──► Verify target reached                                   │
-│     └──► Release landing pad                                     │
-│     └──► Report mission success/failure                          │
-│                                                                  │
+│                                                                 │
+│  1. Initialization                                              │
+│     └──► Load configuration from YAML                           │
+│     └──► Initialize ROS node                                    │
+│     └──► Set up publishers/subscribers                          │
+│                                                                 │
+│  2. Target Configuration                                        │
+│     └──► Read target from configuration                         │
+│     └──► Verify target validity                                 │
+│     └──► Assign landing pad (if applicable)                     │
+│                                                                 │
+│  3. Mission Start                                               │
+│     └──► Publish global target to /target/pose                  │
+│     └──► Begin mission monitoring                               │
+│                                                                 │
+│  4. Continuous Monitoring                                       │
+│     └──► Track vehicle position                                 │
+│     └──► Update ETA calculations                                │
+│     └──► Monitor for anomalies                                  │
+│                                                                 │
+│  5. Mission Completion                                          │
+│     └──► Verify target reached                                  │
+│     └──► Release landing pad                                    │
+│     └──► Report mission success/failure                         │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -191,27 +191,27 @@ mission:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                   State Machine                                  │
+│                   State Machine                                 │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│   ┌─────────┐                                                    │
+│                                                                 │
+│   ┌─────────┐                                                   │
 │   │  IDLE   │◄─────────────────────────────────────────────┐    │
-│   └────┬────┘                                               │    │
-│        │ Mission assigned                                   │    │
-│        ▼                                                    │    │
-│   ┌─────────┐                                               │    │
-│   │ ACTIVE  │                                               │    │
-│   └────┬────┘                                               │    │
-│        │                                                    │    │
-│        ├──────────────────────┐                             │    │
-│        │                      │                             │    │
-│        ▼                      ▼                             │    │
-│   ┌─────────┐          ┌──────────┐                         │    │
-│   │ SUCCESS │          │ FAILURE  │                         │    │
-│   └────┬────┘          └────┬─────┘                         │    │
-│        │                    │                               │    │
-│        └────────────────────┴───────────────────────────────┘    │
-│                                                                  │
+│   └────┬────┘                                              │    │
+│        │ Mission assigned                                  │    │
+│        ▼                                                   │    │
+│   ┌─────────┐                                              │    │
+│   │ ACTIVE  │                                              │    │
+│   └────┬────┘                                              │    │
+│        │                                                   │    │
+│        ├──────────────────────┐                            │    │
+│        │                      │                            │    │
+│        ▼                      ▼                            │    │
+│   ┌─────────┐          ┌──────────┐                        │    │
+│   │ SUCCESS │          │ FAILURE  │                        │    │
+│   └────┬────┘          └────┬─────┘                        │    │
+│        │                    │                              │    │
+│        └────────────────────┴──────────────────────────────┘    │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
