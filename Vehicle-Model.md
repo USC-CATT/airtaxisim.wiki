@@ -24,7 +24,7 @@ The vehicle model is a core component of AirTaxiSim's modular architecture. It o
 │   │                Vehicle & Planning Module                  │ │
 │   │  ┌─────────────┐  ┌─────────────┐  ┌──────────────────┐   │ │
 │   │  │   Planner   │  │  Controller │  │  Vehicle Physics │   │ │
-│   │  │  (A*/RRT)   │  │    (PID   ) │  │     (GUAM)       │   │ │
+│   │  │  (A*/RRT)   │  │    (PID)    │  │     (GUAM)       │   │ │
 │   │  │             │  │             │  │                  │   │ │
 │   │  └─────────────┘  └─────────────┘  └──────────────────┘   │ │
 │   └───────────────────────────────────────────────────────────┘ │
