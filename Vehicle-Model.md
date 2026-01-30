@@ -1,12 +1,12 @@
-# AirTaxiSim Vehicles Folder Workflow Documentation
+#Vehicles Model Workflow Documentation
 
 ## Overview
 
-The `vehicles` folder in the AirTaxiSim repository contains the vehicle models and physics engines that simulate aerial vehicles within the CARLA-based urban environment. This documentation explains the workflow, architecture, and integration of vehicle components in AirTaxiSim.
+The `vehicles` module in the repository contains the vehicle models and physics engines that simulate aerial vehicles within the CARLA-based urban environment. This documentation explains the workflow, architecture, and integration of vehicle components in Testbed.
 
 ## System Architecture
 
-The vehicle model is a core component of AirTaxiSim's modular architecture. It operates as a containerized Docker service that communicates with other simulation components via ROS (Robot Operating System) Noetic.
+The vehicle model is a core component of Testbed's modular architecture. It operates as a containerized Docker service that communicates with other simulation components via ROS (Robot Operating System) Noetic.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -34,7 +34,7 @@ The vehicle model is a core component of AirTaxiSim's modular architecture. It o
 
 ## Supported Vehicle Models
 
-AirTaxiSim supports two primary aerial vehicle models:
+Testbed supports two primary aerial vehicle models:
 
 ### 1. GUAM (Generic Urban Air Mobility) Vehicle
 
