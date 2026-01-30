@@ -1,4 +1,4 @@
-# Welcome to the airtaxisim wiki!
+# Welcome to the eVTOL Testbed wiki!
 
 AirTaxiSIM is a simulation project designed to **test autonomous flying taxis** (also known as **eVTOL** - electric Vertical Take-Off and Landing aircraft) in realistic urban environments before they fly in the real world.
 
