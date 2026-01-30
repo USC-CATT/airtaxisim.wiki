@@ -1,6 +1,6 @@
 # Welcome to the eVTOL Testbed wiki!
 
-AirTaxiSIM is a simulation project designed to **test autonomous flying taxis** (also known as **eVTOL** - electric Vertical Take-Off and Landing aircraft) in realistic urban environments before they fly in the real world.
+eVTOL Testbed is a simulation project designed to **test autonomous flying taxis** (also known as **eVTOL** - electric Vertical Take-Off and Landing aircraft) in realistic urban environments before they fly in the real world.
 
 Imagine trying to build a self-driving car, but for aircraft that can take off like a helicopter and fly through city skyscrapers — you can't just test it in the real world because crashes would be catastrophic. **This simulator solves that problem by creating a virtual city where researchers can safely test how these air taxis perceive obstacles, plan safe flight paths, and land on helipads.**
 
