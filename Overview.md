@@ -1,8 +1,8 @@
-# AirTaxiSim Repository Overview and Architecture
+# eVTOL Testbed Repository Overview and Architecture
 
 ## Overview
 
-AirTaxiSim is an end-to-end simulation framework for autonomous air taxis, designed to model and analyze the complexities of autonomous air taxi operations in dynamic and cluttered urban environments. The simulator integrates high-fidelity physical models of VTOL (Vertical Take-Off and Landing) vehicles in photo-realistic urban environments built on CARLA.
+eVTOL Testbed is an end-to-end simulation framework for autonomous air taxis, designed to model and analyze the complexities of autonomous air taxi operations in dynamic and cluttered urban environments. The simulator integrates high-fidelity physical models of VTOL (Vertical Take-Off and Landing) vehicles in photo-realistic urban environments built on CARLA.
 
 **Repository:** https://github.com/USC-CATT/airtaxisim
 
@@ -31,7 +31,7 @@ airtaxisim/
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                           AirTaxiSim Architecture                           │
+│                           eVTOL Testbed Architecture                        │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                             │
 │   ┌─────────────────────────────────────────────────────────────────────┐   │
@@ -70,7 +70,7 @@ airtaxisim/
 
 ### Containerized Services
 
-AirTaxiSim uses Docker containers to encapsulate all components (except host scripts), providing isolation, portability, and modularity.
+eVTOL Testbed uses Docker containers to encapsulate all components (except host scripts), providing isolation, portability, and modularity.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -201,7 +201,7 @@ networks:
 
 ### ROS Noetic Integration
 
-AirTaxiSim uses ROS Noetic as the middleware for inter-component communication:
+eVTOL Testbed uses ROS Noetic as the middleware for inter-component communication:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
