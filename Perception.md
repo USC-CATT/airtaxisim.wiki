@@ -1,7 +1,3 @@
-# AirTaxiSim Perception Module – Developer Documentation
-
----
-
 ## 1. Scope and Position in the AirTaxiSim Stack
 
 The `perception/` directory contains **multiple independent ROS packages** that operate on simulator sensor streams:
