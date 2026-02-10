@@ -1,5 +1,3 @@
-# AirTaxiSim `path_planner/` – Developer Documentation
-
 ## 1. Scope and Purpose
 
 The `path_planner/` module provides **planning-side ROS nodes** that produce **waypoints** for the vehicle execution layer (e.g., `vehicles/jaxguam`, `vehicles/minihawk`).
