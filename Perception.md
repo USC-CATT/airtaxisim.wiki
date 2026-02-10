@@ -1,422 +1,239 @@
-# AirTaxiSim Perception Module Documentation
-
-## Overview
-
-The `perception` folder contains the perception pipeline components responsible for processing sensor data (RGB images and LiDAR point clouds) and extracting relevant information for autonomous navigation. The module includes baseline solutions for object detection, landing pad detection, and verifiable obstacle detection.
-
-## Architecture
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                    Perception Module                            │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│   Sensor Inputs                                                 │
-│   ┌─────────────────────┐     ┌─────────────────────────────┐   │
-│   │   RGB Camera        │     │        LiDAR                │   │
-│   │   Images            │     │     Point Clouds            │   │
-│   └──────────┬──────────┘     └─────────────┬───────────────┘   │
-│              │                              │                   │
-│              ▼                              ▼                   │
-│   ┌──────────────────────┐     ┌────────────────────────────┐   │
-│   │  Image Processing    │     │   Point Cloud Processing   │   │
-│   │  ┌──────────────┐    │     │  ┌────────────────────┐    │   │
-│   │  │   YOLOv5     │    │     │  │  Depth Clustering  │    │   │
-│   │  │  Detection   │    │     │  │                    │    │   │
-│   │  └──────────────┘    │     │  └────────────────────┘    │   │
-│   │  ┌──────────────┐    │     │  ┌────────────────────┐    │   │
-│   │  │  Landing Pad │    │     │  │    Point Cloud     │    │   │
-│   │  │  Detection   │    │     │  │     Merger         │    │   │
-│   │  └──────────────┘    │     │  └────────────────────┘    │   │
-│   └──────────┬───────────┘     └────────────┬───────────────┘   │
-│              │                              │                   │
-│              └──────────────┬───────────────┘                   │
-│                             ▼                                   │
-│              ┌────────────────────────────────┐                 │
-│              │        Sensor Fusion           │                 │
-│              │   (Occupancy Grid Generation)  │                 │
-│              └────────────────────────────────┘                 │
-│                             │                                   │
-│                             ▼                                   │
-│              ┌────────────────────────────────┐                 │
-│              │      Perception Outputs        │                 │
-│              │  • Detected Objects            │                 │
-│              │  • Occupancy Grid              │                 │
-│              │  • Landing Pad Location        │                 │
-│              └────────────────────────────────┘                 │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
-```
-
-## Core Components
-
-### 1. YOLOv5 Object Detection
-
-Real-time object detection using YOLOv5:
-
-```yaml
-yolov5:
-  model: yolov5s                    # Options: yolov5n, yolov5s, yolov5m, yolov5l, yolov5x
-  confidence_threshold: 0.5
-  iou_threshold: 0.45
-  classes:                          # Classes to detect
-    - vehicle
-    - drone
-    - building
-    - pedestrian
-    - vertipad
-  input_size: [640, 640]
-  device: cuda                      # Options: cuda, cpu
-```
-
-**Detection Pipeline:**
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                 YOLOv5 Detection Pipeline                       │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│  RGB Image ──► Preprocessing ──► YOLO Inference ──► NMS         │
-│                    │                   │              │         │
-│                    ▼                   ▼              ▼         │
-│              Resize/Normalize    Feature Maps   Filtered Boxes  │
-│                                                       │         │
-│                                                       ▼         │
-│                                              Detected Objects   │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
-```
-
-### 2. Landing Pad Detection
-
-Specialized detection for vertipad identification:
-
-```yaml
-landing_pad_detection:
-  method: yolov5_custom             # Custom-trained model
-  model_path: models/vertipad_detector.pt
-  confidence_threshold: 0.7
-  output_pose: true                 # Estimate 6-DOF pose
-```
-
-### 3. Depth Clustering (Verifiable Obstacle Detection)
-
-LiDAR-based obstacle detection for safety-critical applications:
-
-```yaml
-depth_clustering:
-  enabled: true
-  angle_threshold: 10               # degrees
-  min_cluster_size: 50              # minimum points per cluster
-  max_cluster_size: 10000
-  ground_removal:
-    enabled: true
-    sensor_height: 0.5              # meters above ground
-    max_ground_angle: 5             # degrees
-```
-
-**Algorithm Features:**
-- Range image-based segmentation
-- Fast online operation
-- Verifiable detection guarantees
-- Used in Perception Simplex safety architecture
-
-### 4. Point Cloud Processing
-
-Multi-sensor point cloud fusion:
-
-```yaml
-point_cloud_processing:
-  merger:
-    enabled: true
-    topics:
-      - /lidar_top/points
-      - /lidar_front/points
-    output_topic: /merged_points
-    transform_frame: base_link
-  
-  filtering:
-    voxel_size: 0.1                 # Downsampling resolution (m)
-    remove_outliers: true
-    radius_search: 0.3
-    min_neighbors: 5
-```
-
-### 5. Octomap Generation
-
-3D occupancy mapping from point clouds:
-
-```yaml
-octomap:
-  resolution: 0.5                   # Meters per voxel
-  sensor_model:
-    hit_probability: 0.7
-    miss_probability: 0.4
-  clamping_thresholds:
-    min: 0.12
-    max: 0.97
-  max_range: 100.0                  # Maximum sensor range (m)
-```
-
-## ROS Interface
-
-### Subscribed Topics
-
-| Topic | Message Type | Description |
-|-------|--------------|-------------|
-| `/camera/image_raw` | sensor_msgs/Image | RGB camera images |
-| `/camera/depth` | sensor_msgs/Image | Depth images |
-| `/lidar/points` | sensor_msgs/PointCloud2 | LiDAR point cloud |
-| `/lidar_*/points` | sensor_msgs/PointCloud2 | Additional LiDAR sensors |
-
-### Published Topics
-
-| Topic | Message Type | Description |
-|-------|--------------|-------------|
-| `/perception/objects` | DetectedObjectArray | Detected objects |
-| `/perception/occupancy` | OccupancyGrid3D | 3D occupancy grid |
-| `/perception/landing_pad` | PoseStamped | Landing pad pose |
-| `/perception/octomap` | octomap_msgs/Octomap | Octomap representation |
-| `/perception/clusters` | PointCloud2 | Clustered point cloud |
-
-## Perception Workflow
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                   Perception Workflow                           │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│  1. Sensor Data Acquisition                                     │
-│     └──► Subscribe to camera and LiDAR topics                   │
-│     └──► Synchronize multi-sensor data                          │
-│                                                                 │
-│  2. Image Processing Branch                                     │
-│     └──► Preprocess images (resize, normalize)                  │
-│     └──► Run YOLOv5 inference                                   │
-│     └──► Filter and post-process detections                     │
-│                                                                 │
-│  3. Point Cloud Processing Branch                               │
-│     └──► Merge multi-LiDAR point clouds                         │
-│     └──► Remove ground points                                   │
-│     └──► Apply depth clustering                                 │
-│     └──► Generate 3D bounding boxes                             │
-│                                                                 │
-│  4. Sensor Fusion                                               │
-│     └──► Associate camera and LiDAR detections                  │
-│     └──► Generate unified object list                           │
-│                                                                 │
-│  5. Octomap Update                                              │
-│     └──► Integrate point cloud into octomap                     │
-│     └──► Publish occupancy grid                                 │
-│                                                                 │
-│  6. Output Generation                                           │
-│     └──► Publish detected objects                               │
-│     └──► Publish occupancy grid to planner                      │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
-```
-
-## Configuration
-
-### Full Configuration Example
-
-```yaml
-# perception configuration
-perception:
-  # General settings
-  update_rate: 10                   # Hz
-  
-  # Camera processing
-  camera:
-    enabled: true
-    topic: /camera/image_raw
-    detector: yolov5
-    
-  # YOLOv5 settings
-  yolov5:
-    model: yolov5s
-    weights: yolov5s.pt
-    confidence: 0.5
-    iou: 0.45
-    device: cuda
-    
-  # Landing pad detection
-  landing_pad:
-    enabled: true
-    model: vertipad_detector.pt
-    confidence: 0.7
-    
-  # LiDAR processing
-  lidar:
-    enabled: true
-    topics:
-      - /lidar_top/points
-      - /lidar_front/points
-    
-  # Depth clustering
-  depth_clustering:
-    enabled: true
-    angle_threshold: 10
-    min_cluster_size: 50
-    
-  # Octomap
-  octomap:
-    enabled: true
-    resolution: 0.5
-    max_range: 100.0
-```
-
-## Implementation Examples
-
-### YOLOv5 Detection Node
-
-```python
-#!/usr/bin/env python3
-import rospy
-import torch
-import cv2
-from sensor_msgs.msg import Image
-from cv_bridge import CvBridge
-from airtaxisim_msgs.msg import DetectedObject, DetectedObjectArray
-
-class YOLOv5Detector:
-    def __init__(self):
-        rospy.init_node('yolov5_detector')
-        
-        # Load model
-        self.model = torch.hub.load('ultralytics/yolov5', 'yolov5s')
-        self.model.conf = rospy.get_param('~confidence', 0.5)
-        
-        # CV Bridge
-        self.bridge = CvBridge()
-        
-        # Publishers
-        self.detection_pub = rospy.Publisher(
-            '/perception/objects', 
-            DetectedObjectArray, 
-            queue_size=1
-        )
-        
-        # Subscribers
-        rospy.Subscriber('/camera/image_raw', Image, self.image_callback)
-        
-    def image_callback(self, msg):
-        # Convert ROS image to OpenCV
-        cv_image = self.bridge.imgmsg_to_cv2(msg, 'bgr8')
-        
-        # Run inference
-        results = self.model(cv_image)
-        
-        # Process results
-        detections = DetectedObjectArray()
-        detections.header = msg.header
-        
-        for *box, conf, cls in results.xyxy[0]:
-            obj = DetectedObject()
-            obj.class_name = self.model.names[int(cls)]
-            obj.confidence = float(conf)
-            obj.center.x = (box[0] + box[2]) / 2
-            obj.center.y = (box[1] + box[3]) / 2
-            detections.objects.append(obj)
-            
-        self.detection_pub.publish(detections)
-
-if __name__ == '__main__':
-    detector = YOLOv5Detector()
-    rospy.spin()
-```
-
-### Depth Clustering Node
-
-```python
-#!/usr/bin/env python3
-import rospy
-import numpy as np
-from sensor_msgs.msg import PointCloud2
-import sensor_msgs.point_cloud2 as pc2
-
-class DepthClustering:
-    def __init__(self):
-        rospy.init_node('depth_clustering')
-        
-        # Parameters
-        self.angle_threshold = rospy.get_param('~angle_threshold', 10)
-        self.min_cluster_size = rospy.get_param('~min_cluster_size', 50)
-        
-        # Publisher
-        self.cluster_pub = rospy.Publisher(
-            '/perception/clusters', 
-            PointCloud2, 
-            queue_size=1
-        )
-        
-        # Subscriber
-        rospy.Subscriber('/merged_points', PointCloud2, self.pointcloud_callback)
-        
-    def pointcloud_callback(self, msg):
-        # Convert to numpy array
-        points = np.array(list(pc2.read_points(msg, field_names=("x", "y", "z"))))
-        
-        # Create range image
-        range_image = self.create_range_image(points)
-        
-        # Perform clustering
-        labels = self.cluster(range_image)
-        
-        # Extract clusters
-        clusters = self.extract_clusters(points, labels)
-        
-        # Publish results
-        self.publish_clusters(clusters, msg.header)
-
-if __name__ == '__main__':
-    clustering = DepthClustering()
-    rospy.spin()
-```
-
-## Safety-Critical Perception
-
-### Perception Simplex Architecture
-
-For safety-critical applications, AirTaxiSim supports a Perception Simplex architecture:
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                  Perception Simplex                             │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│   ┌─────────────────────┐     ┌─────────────────────────────┐   │
-│   │  Advanced Detector  │     │   Verified Detector         │   │
-│   │  (e.g., YOLOv5)     │     │   (Depth Clustering)        │   │
-│   └──────────┬──────────┘     └─────────────┬───────────────┘   │
-│              │                              │                   │
-│              └──────────────┬───────────────┘                   │
-│                             ▼                                   │
-│              ┌────────────────────────────────┐                 │
-│              │        Decision Module         │                 │
-│              │   (Select based on safety)     │                 │
-│              └────────────────────────────────┘                 │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
-```
-
-## Performance Metrics
-
-| Metric | Description |
-|--------|-------------|
-| Detection Latency | Time from image to detection output |
-| Detection Accuracy | mAP on validation set |
-| Point Cloud Processing Time | Time to process LiDAR frame |
-| False Positive Rate | Incorrect detections |
-| False Negative Rate | Missed detections |
-
-## Future Enhancements
-
-1. **Transformer-based Detection**: DETR and variants
-2. **3D Object Detection**: PointPillars, CenterPoint
-3. **Semantic Segmentation**: Scene understanding
-4. **Tracking**: Multi-object tracking integration
+# AirTaxiSim Perception Module – Developer Documentation
 
 ---
 
-*The perception module is designed to be modular, supporting easy integration of custom detection and processing algorithms.*
+## 1. Scope and Position in the AirTaxiSim Stack
+
+The `perception/` directory contains **multiple independent ROS packages** that operate on simulator sensor streams:
+
+- `mapper/` – **multi-LiDAR merge + OctoMap** launch (mapping backbone for planners)
+- `verifiable_od/` – **geometry-based LiDAR obstacle detection** (depth clustering)
+- `yolov5/` – **learning-based 2D detection + tracking** on RGB images (Ultralytics YOLO + SORT)
+
+Perception modules **do not** perform planning or vehicle control. They publish outputs that other subsystems may subscribe to.
+
+In `single-static-jaxguam.yml`, only the mapping path is enabled by default:
+- `mapper` service is enabled
+- `yolov5` and `verifiable_od` services are present but commented out (disabled by default)
+
+Current “baseline” run typically uses perception only for **mapping (OctoMap)** and not for YOLO or depth clustering.
+
+---
+
+## 2. Directory Structure
+
+```
+perception/
+├── mapper/
+│   ├── Dockerfile
+│   ├── package.xml
+│   ├── CMakeLists.txt
+│   ├── launch/mapper.launch
+│   └── script/carla_merged_lidar_publisher.py
+│
+├── verifiable_od/
+│   ├── Dockerfile
+│   ├── package.xml
+│   ├── CMakeLists.txt
+│   └── src/verifiable_od_node.cpp   (+ depth_clustering third-party sources)
+│
+└── yolov5/
+    ├── Dockerfile
+    ├── package.xml
+    ├── CMakeLists.txt
+    ├── script/node_yolo.py
+    └── yolov5/   (a vendored upstream YOLOv5 repo; node implementation uses Ultralytics API)
+```
+
+---
+
+## 3. System-Level Dataflow (How Perception Connects to env_sim + planning)
+
+### 3.1 LiDAR mapping backbone
+`env_sim` publishes **six directional LiDAR point clouds** (e.g., `..._down`, `..._up`, ...).  
+The perception `mapper` package merges them into **one** topic and feeds OctoMap:
+
+```
+env_sim directional LiDARs (PointCloud2)
+  └── /carla_node/lidar_point_cloud_down|up|left|right|back|forward
+        │
+        ▼
+  mapper/carla_merged_lidar_publisher.py  (merge @ 10 Hz)
+        │ publishes
+        ▼
+      /carla_node/lidar_point_cloud
+        │ (cloud_in)
+        ▼
+  octomap_server_node  →  /octomap_point_cloud_centers, /octomap_full, ...
+        │
+        ▼
+  rrt_planner  subscribes /octomap_point_cloud_centers (replanning)
+```
+
+### 3.2 RGB detection path (optional)
+`yolov5/script/node_yolo.py` subscribes a single RGB topic and publishes 2D detections + tracked frames.
+
+---
+
+## 4. `mapper/` Package (Multi-LiDAR Merge + OctoMap Launch)
+
+### 4.1 What it actually provides
+This package is more than “LiDAR preprocessing”: it provides a **full mapping launch** that starts:
+
+1) `octomap_server_node` (from ROS `octomap_server`)  
+2) `carla_merged_lidar_publisher.py` (multi-LiDAR merger)
+
+### 4.2 Launch file: `mapper/launch/mapper.launch`
+It launches `octomap_server_node` with key parameters (from the file):
+
+- `resolution = 0.5`
+- `frame_id = map`
+- `base_frame_id = map`
+- `sensor_model/max_range = 50.0`
+- `occupancy_min_z = 3.0`
+- `occupancy_max_z = 200.0`
+- remap: `cloud_in → /carla_node/lidar_point_cloud`
+
+It also starts the multi-LiDAR merger node `carla_merged_lidar_publisher.py`.
+
+> Note: the launch sets `<param name="use_sim_time" value="true" />` **inside the node tag**, which is a *private param*.  
+> If you actually intend ROS simulated time, ensure global `/use_sim_time` is set and `/clock` is published; otherwise this private param is typically ignored by ROS time.
+
+### 4.3 `carla_merged_lidar_publisher.py`: Topics and behavior
+
+**Subscribes** (PointCloud2):
+- /carla_node/lidar_point_cloud_back, /carla_node/lidar_point_cloud_down, /carla_node/lidar_point_cloud_forward, /carla_node/lidar_point_cloud_left, /carla_node/lidar_point_cloud_right, /carla_node/lidar_point_cloud_up
+
+**Publishes** (PointCloud2):
+- `/carla_node/lidar_point_cloud`
+
+**Behavior**:
+- Stores the latest message per directional topic
+- Every 0.1s (10 Hz), concatenates all points and republishes as one merged cloud
+- Sets `header.stamp = rospy.Time.now()` and `header.frame_id = "sensor"`
+
+### 4.4 Dockerfile readiness
+- `mapper/Dockerfile` is **self-contained**: it `COPY`s the package into `/catkin_ws/src/mapper`, installs octomap deps, and runs `catkin_make`.
+- This is the only perception Dockerfile in `perception.zip` that is complete enough to build/run without additional volume mounts.
+
+---
+
+## 5. `verifiable_od/` Package (Depth Clustering Obstacle Detection)
+
+### 5.1 Purpose
+`verifiable_od` runs a geometry-based LiDAR segmentation pipeline based on the included depth clustering library.
+
+### 5.2 ROS interfaces (from `verifiable_od_node.cpp`)
+
+**Subscribes**:
+- `/carla_node/lidar_point_cloud` (`sensor_msgs/PointCloud2`)  
+  (This expects the *merged* LiDAR cloud produced by the mapper pipeline.)
+
+**Publishes**:
+- `depth_clustering_bounding_box` (`vision_msgs/Detection3DArray`) — 3D bounding boxes
+- `verifiable_od_visulization` (`visualization_msgs/MarkerArray`) — RViz visualization cubes
+
+**Frame conventions**
+- Visualization markers are published with `frame_id = "sensor"`.
+- `Detection3DArray` is filled with bounding boxes but **no header** is set in the current implementation (downstream consumers may need to handle that).
+
+**Orientation caveat**
+- The node encodes a single rotation scalar into the quaternion fields in a nonstandard way (`x=sin(rot)`, `y=cos(rot)`, `z=0`, `w=0`). If you need proper quaternions, this should be corrected.
+
+### 5.3 Configuration caveat (hard-coded paths)
+The node hard-codes:
+- config: `/catkin_ws/src/verifiable_od/src/cfg/depth_clustering_config_64.json`
+- log directory: `/catkin_ws/src/verifiable_od/src/log`
+You should make these ROS params instead of hardcoding.
+
+### 5.4 Dockerfile status
+The `verifiable_od/Dockerfile` installs dependencies but **does not copy/build the package** in the provided snapshot. It likely relies on external workspace mounting or additional build steps.
+
+---
+
+## 6. `yolov5/` Package (Ultralytics YOLO + SORT Tracking)
+
+### 6.1 What it actually runs
+Despite the directory name, the ROS node is implemented using the **Ultralytics API** and loads a `.pt` model at runtime.
+
+- Node initializes as `perception_node`
+- Uses `ultralytics.YOLO(...)` and calls `.predict(...)`
+- Also runs **SORT** tracking (`tools/sort.py`)
+
+### 6.2 Model loading behavior (important for reproducibility)
+The node searches for `.pt` files under:
+- `yolo_directory = os.path.expanduser('~/../catkin_ws/src/yolov5/models')`
+
+and loads the **most recently modified** `.pt` file. If none exist, it raises `FileNotFoundError`.
+
+### 6.3 ROS interfaces (from `yolov5/script/node_yolo.py`)
+
+**Subscribes**:
+- `/carla_node/cam_down/image_raw` (`sensor_msgs/Image`)
+
+**Publishes**:
+- `/yolo_node/yolo_predictions` (`std_msgs/Float32MultiArray`) — YOLO detections matrix
+- `/yolo_node/yolo_pred_frame` (`sensor_msgs/Image`) — image with YOLO boxes
+- `/yolo_node/sort_mot_predictions` (`std_msgs/Float32MultiArray`) — SORT tracks matrix
+- `/yolo_node/sort_mot_frame` (`sensor_msgs/Image`) — image with SORT tracks
+
+### 6.4 Message formats (what consumers should assume)
+
+Both matrices are published via a `Float32MultiArray` packing helper:
+
+- YOLO detections: **N×6** rows: `[x1, y1, x2, y2, confidence, class]`
+- SORT tracks: **N×5** rows: `[x1, y1, x2, y2, track_id]`
+
+**Semantic filtering behavior**
+The node attempts to filter detections where `class == 0` and treats label 0 as “helipad” for downstream logic / tracking. In practice, it may publish only that subset (and publishes a `[[1]]` sentinel on exceptions).
+
+### 6.5 Dockerfile status
+The `yolov5/Dockerfile` installs ROS + PyTorch + Ultralytics, but **does not copy/build the package** in the provided snapshot. Like `verifiable_od`, it likely assumes external mounting or additional build steps.
+
+---
+
+## 7. What Perception Provides vs. Does Not Provide (Corrected)
+
+### Provided (verified in code)
+- Multi-LiDAR merge to a single `PointCloud2` topic (`/carla_node/lidar_point_cloud`)
+- OctoMap generation via `octomap_server_node` when `mapper.launch` is used
+- Optional LiDAR obstacle clustering (depth clustering) with 3D bounding boxes
+- Optional 2D semantic detection + tracking (Ultralytics YOLO + SORT)
+
+### Not provided (verified / practical)
+- A unified “perception pipeline manager” that arbitrates between YOLO and depth clustering
+- Cross-modal fusion (RGB+LiDAR) or temporal tracking beyond the optional SORT node (2D only)
+- A safety decision layer (Simplex arbitration) — downstream systems must decide how to use outputs
+
+---
+
+## 8. Developer Guidance (Actionable)
+
+### 8.1 If your goal is RRT replanning
+Ensure this pipeline is alive:
+
+- `/carla_node/lidar_point_cloud_*` published by `env_sim`
+- `/carla_node/lidar_point_cloud` published by `carla_merged_lidar_publisher`
+- `/octomap_point_cloud_centers` published by `octomap_server_node`
+
+Then confirm at runtime:
+- `rostopic info /octomap_point_cloud_centers`
+- `rostopic hz /octomap_point_cloud_centers`
+
+### 8.2 If you want to enable YOLO or verifiable_od
+- Add/enable the corresponding services in your scenario YAML
+- Ensure the containers/workspaces actually contain the packages (because the provided Dockerfiles for these two are not fully self-contained)
+
+### 8.3 Make configs param-driven
+For maintainability:
+- `verifiable_od` hard-coded config/log paths should become ROS params
+- `yolov5` image topic, model path selection, and class filters should become ROS params
+- Add message headers (`stamp`, `frame_id`) consistently for downstream time alignment
+
+---
+
+## 9. Summary
+
+- `perception/` contains **three independent ROS packages**.
+- In your current run configuration, the most important one is `mapper/`, because it provides **OctoMap** that drives `rrt_planner` replanning.
+- `verifiable_od/` and `yolov5/` are optional add-ons and need additional wiring/build hygiene to be production-ready.
