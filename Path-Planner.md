@@ -4,6 +4,45 @@ The `path_planner/` module provides **planning-side ROS nodes** that produce **w
 
 **Important reality of this codebase:** the repository contains **multiple independent waypoint generators** that share the *same output topic* (typically `/target/waypoint`). Which planner is “the one in use” is decided by the **scenario config** (the `services:` list loaded by `rraaa.py`).
 
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                 Path Planning Module                             │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│   ┌──────────────────────────────────────────────────────────┐   │
+│   │                  Path Planner Node(s)                      │  │
+│   │                                                          │  │
+│   │  ┌─────────────┐   ┌──────────────┐   ┌───────────────┐  │  │
+│   │  │  Pose Sub   │   │ Goal Input    │   │ Obstacles     │  │  │
+│   │  │ /<type>/pose│   │ /display_node │   │ - static JSON │  │  │
+│   │  └─────────────┘   │ /target_pos   │   │ - octomap pts │  │  │
+│   │                    └──────────────┘   └───────────────┘  │  │
+│   │             │                 │                 │         │  │
+│   │             └───────┬─────────┴─────────┬───────┘         │  │
+│   │                     ▼                   ▼                 │  │
+│   │              ┌───────────────────────────────────────┐    │  │
+│   │              │ Planner algorithm                      │    │  │
+│   │              │  - Simple / A*  (node_planner.py)       │    │  │
+│   │              │  - RRT         (rrt_planner_node.py)    │    │  │
+│   │              └───────────────────────────────────────┘    │  │
+│   │                               │                            │  │
+│   │                               ▼                            │  │
+│   │                ┌──────────────────────────────────────┐    │  │
+│   │                │ Publish next waypoint                 │    │  │
+│   │                │ /target/waypoint (Float32MultiArray)  │    │  │
+│   │                └──────────────────────────────────────┘    │  │
+│   │                               │                            │  │
+│   │                               ▼                            │  │
+│   │                ┌──────────────────────────────────────┐    │  │
+│   │                │ Optional visualization                │    │  │
+│   │                │ /path_planner/map_image (sensor/Image)│    │  │
+│   │                └──────────────────────────────────────┘    │  │
+│   └──────────────────────────────────────────────────────────┘  │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+
 ---
 
 ## 2. Planner (Waypoint Publisher Semantics)
