@@ -13,7 +13,7 @@ In `single-static-jaxguam.yml`, only the mapping path is enabled by default:
 - `yolov5` and `verifiable_od` services are present but commented out (disabled by default)
 
 Current “baseline” run typically uses perception only for **mapping (OctoMap)** and not for YOLO or depth clustering.
-
+```
 ┌─────────────────────────────────────────────────────────────────┐
 │                    Perception Pipeline                           │
 ├─────────────────────────────────────────────────────────────────┤
@@ -46,7 +46,7 @@ Current “baseline” run typically uses perception only for **mapping (OctoMap
 │                                         └─────────────────────┘ │
 │                                                                  │
 └─────────────────────────────────────────────────────────────────┘
-
+```
 ---
 
 ## 2. Directory Structure
