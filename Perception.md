@@ -14,6 +14,39 @@ In `single-static-jaxguam.yml`, only the mapping path is enabled by default:
 
 Current “baseline” run typically uses perception only for **mapping (OctoMap)** and not for YOLO or depth clustering.
 
+┌─────────────────────────────────────────────────────────────────┐
+│                    Perception Pipeline                           │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│   ┌─────────────────────────────────────────────────────────┐    │
+│   │ env_sim (CARLA bridge)                                   │    │
+│   │  - publishes camera images                               │    │
+│   │    /carla_node/cam_*/image_raw (sensor_msgs/Image)       │    │
+│   │  - publishes multiple LiDAR point clouds                 │    │
+│   │    /carla_node/lidar_point_cloud_* (PointCloud2)         │    │
+│   └─────────────────────────────────────────────────────────┘    │
+│                    │                         │                   │
+│                    ▼                         ▼                   │
+│   ┌───────────────────────────────┐   ┌───────────────────────┐ │
+│   │ YOLOv5 + SORT (node_yolo.py)  │   │ Mapper (lidar merge)   │ │
+│   │ - subscribe cam_down image    │   │ - subscribe multiple   │ │
+│   │ - publish /yolo_node/*        │   │   lidar topics         │ │
+│   └───────────────────────────────┘   │ - publish merged cloud │ │
+│                    │                   │   /carla_node/lidar_   │ │
+│                    ▼                   │   point_cloud          │ │
+│   ┌───────────────────────────────┐   └───────────┬───────────┘ │
+│   │ Optional: Landing controller  │               ▼             │
+│   │ (consumes YOLO predictions)   │     ┌─────────────────────┐ │
+│   └───────────────────────────────┘     │ Octomap Server       │ │
+│                                         │ (started by mapper)  │ │
+│                                         │ - subscribe merged   │ │
+│                                         │   cloud              │ │
+│                                         │ - publish point      │ │
+│                                         │   centers + maps     │ │
+│                                         └─────────────────────┘ │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+
 ---
 
 ## 2. Directory Structure
