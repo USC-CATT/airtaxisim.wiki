@@ -20,6 +20,32 @@
 - Select planners or prevent multiple planners publishing `/target/waypoint`
 - Implement a global lock-step/barrier across *all* services
 
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│               Environment Simulation Architecture                 │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│   ┌───────────────┐      ┌──────────────────────────────┐        │
+│   │ CARLA Server   │      │ Environment Service Node     │        │
+│   │ (Docker)       │      │ (node_carla.py)              │        │
+│   └───────────────┘      └──────────────────────────────┘        │
+│           │                     │                                 │
+│           │ CARLA Python API     │ ROS Topics                      │
+│           ▼                     ▼                                 │
+│   ┌───────────────┐      ┌──────────────────────────────┐        │
+│   │  Simulated     │      │  Sensor Data Publisher       │        │
+│   │  World State   │      │  (camera/lidar)              │        │
+│   └───────────────┘      └──────────────────────────────┘        │
+│                                                                  │
+│   ┌──────────────────────────────┐                              │
+│   │ Input Display / Target Input  │                              │
+│   │ (node_input_display.py)       │                              │
+│   └──────────────────────────────┘                              │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+
 ---
 
 ## 2. Directory Structure
