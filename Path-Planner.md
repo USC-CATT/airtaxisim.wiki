@@ -4,6 +4,7 @@ The `path_planner/` module provides **planning-side ROS nodes** that produce **w
 
 **Important reality of this codebase:** the repository contains **multiple independent waypoint generators** that share the *same output topic* (typically `/target/waypoint`). Which planner is “the one in use” is decided by the **scenario config** (the `services:` list loaded by `rraaa.py`).
 
+```
 ┌─────────────────────────────────────────────────────────────────┐
 │                 Path Planning Module                             │
 ├─────────────────────────────────────────────────────────────────┤
@@ -39,7 +40,7 @@ The `path_planner/` module provides **planning-side ROS nodes** that produce **w
 │   └──────────────────────────────────────────────────────────┘  │
 │                                                                  │
 └─────────────────────────────────────────────────────────────────┘
-
+```
 
 ---
 
