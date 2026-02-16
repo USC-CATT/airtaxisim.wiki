@@ -49,16 +49,16 @@ path_planner/
 │ ├── package.xml
 │ ├── CMakeLists.txt
 │ └── script/
-│ └── node_planner.py
+│     └── node_planner.py
 │
 └── trajectory_planner/ 
-├── Dockerfile 
-└── rrt_planner/ 
-├── package.xml 
-├── CMakeLists.txt 
-└── script/ 
-└── rrt_planner_node.py
-```
+  ├── Dockerfile 
+  └── rrt_planner/ 
+      ├── package.xml 
+      ├── CMakeLists.txt 
+      └── script/ 
+          └── rrt_planner_node.py
+`````
 
 `PathPlanner` is in/utils (imported as `utils.planner.PathPlanner`).
 
