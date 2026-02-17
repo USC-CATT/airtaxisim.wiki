@@ -150,3 +150,58 @@ path_planner/
 - Uses an MLN-based verifier (`MLNSafetyVerifier`) and can modify waypoint behavior based on verification output
 
 > This safety layer is *not* integrated with the RRT planner node (it wraps the `PathPlanner` implementation).
+
+## 6. What This Module Provides vs. Does Not Provide
+
+### Provided (Verified)
+- A waypoint publisher node that can operate in either:
+  - **Static** mode (`PathPlanner` with `simple` or `a_star`), or
+  - **Online** mode (RRT replanning triggered by OctoMap occupied voxels)
+- A shared output contract for vehicles: `/target/waypoint` (6-float array)
+
+### Not Provided (Verified / Practical)
+- A single unified “planner framework” that abstracts A* / RRT behind one interface
+- A time-parameterized trajectory interface (timestamps, acceleration/jerk constraints, etc.)
+- A real dynamic-goal planner (both planners subscribe to `reference_topic`, but callbacks are currently no-op)
+- Robust continuous collision checking for RRT edges (segment collision)
+- Map generation itself (OctoMap/mapper is handled elsewhere; RRT consumes the result)
+
+---
+
+## 7. Developer Guidance (Actionable)
+
+### 7.1 How to switch planners safely
+- In the scenario YAML `services:` list:
+  - Enable **either** `path_planner` **or** `rrt_planner`
+  - Disable the other
+- Verify at runtime:
+  - `rostopic info /target/waypoint` → exactly one publisher
+
+### 7.2 If you want “dynamic goal updates”
+- Implement `global_target_callback()` in whichever planner you use
+- Update `self.goal` (and reset plan state) safely:
+  - Use a lock or swap an atomic “plan” structure
+  - Avoid modifying `self.path` / `self.waypoints` while publishing without protection
+
+### 7.3 If you want higher-fidelity collision avoidance
+- For RRT:
+  - Add **edge/segment collision checks** (sample points along the edge and query KDTree)
+  - Consider reducing `step_size` or using adaptive stepping
+
+### 7.4 If you rely on A* mode
+- Ensure the static obstacle file exists in the container:
+  - `/catkin_ws/src/planner/script/utils/tmp/static_obstacles.json`
+- Decide how it is generated (e.g., via optional “static obstacle recording” feature) and document that pipeline in the deployment docs.
+
+---
+
+## 8. Quick Checklist for Debugging
+
+1. Who is publishing `/target/waypoint`?
+   - `rostopic info /target/waypoint`
+2. Does the vehicle pose topic exist?
+   - `rostopic echo /<vehicle_type>/pose -n 1`
+3. If using RRT, is OctoMap producing occupied voxel centers?
+   - `rostopic hz /octomap_point_cloud_centers`
+4. If using A*, does `static_obstacles.json` exist inside the planner container?
+   - `docker exec -it <path_planner_container> ls -la /catkin_ws/src/planner/script/utils/tmp/`
