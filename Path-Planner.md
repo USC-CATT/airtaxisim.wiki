@@ -147,4 +147,6 @@ path_planner/
 
 - Publishes: `/safety/status` (`std_msgs/String`, latched)
 - Subscribes to additional safety-related topics (velocity, attitude rates, battery, GPS, wind, obstacles, etc.)
-- Uses an MLN-based verifier (`MLNSafety
+- Uses an MLN-based verifier (`MLNSafetyVerifier`) and can modify waypoint behavior based on verification output
+
+> This safety layer is *not* integrated with the RRT planner node (it wraps the `PathPlanner` implementation).
